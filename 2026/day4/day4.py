@@ -8,8 +8,9 @@ def solve_line(line):
     candidates = []
     for offset in range(length):
       colors = set(line[i] for i in range(offset, len(line), length)) 
-      candidates.append(colors)
-    if all(len(candidate - mystery_set) <= 1 for candidate in candidates):
+      if len(colors - mystery_set) > 1:
+        break
+    else:
       return length
 
 def part1():
